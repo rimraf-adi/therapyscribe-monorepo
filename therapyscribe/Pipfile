@@ -11,6 +11,7 @@ numpy = "*"
 fastapi = "*"
 uvicorn = "*"
 dotenv = "*"
+librosa = "*"
 
 [dev-packages]
 

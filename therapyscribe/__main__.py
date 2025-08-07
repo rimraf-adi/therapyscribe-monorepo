@@ -2,6 +2,7 @@ import dotenv
 import google.generativeai as genai
 import os
 dotenv.load_dotenv()
+import numpy as np
 
 api_key = os.getenv("GEMINI")
 genai.configure(api_key=api_key)
@@ -20,6 +21,31 @@ If any question or request is out of context or unrelated to TherapyScribe AI, m
 </prompt>
 """
 
-response = model.generate_content(promptStyle)
-print(response.candidates[0].content.parts[0].text)
+# response = model.generate_content(promptStyle)
+# print(response.candidates[0].content.parts[0].text)
 
+
+# class TherapyScribe:
+#     def __init__(self):
+#         self.vocal_tokeniser = Tokeniser()
+#         self.transcriber = Transcriber()
+#         self.report_generator = ReportGenerator()
+#         self.memory = Memory()
+
+
+class Tokeniser:
+    def __init__(self):
+        pass
+
+    def tokenise(self, path, interval = 5 ):
+        import librosa
+        duration = librosa.get_duration(path=path)
+
+        tokens = []
+        for i in range(0, np.ceil(duration).astype(int), interval):
+            tokens.append((i,min(i+interval, duration)))
+        return tokens
+        
+if __name__ == "__main__":
+    tokeniser = Tokeniser()
+    tokeniser.tokenise("/Users/adityakinjawadekar/Documents/therapyscribe/backend/therapyscribe/testSession.mp3")
