@@ -12,6 +12,7 @@ fastapi = "*"
 uvicorn = "*"
 dotenv = "*"
 librosa = "*"
+soundfile = "*"
 
 [dev-packages]
 
